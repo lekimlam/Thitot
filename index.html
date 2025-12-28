@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chúc Thi Tốt Nhé! 💪</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin: 0;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .message {
+      font-size: 1.8rem;
+      margin: 30px 20px;
+      max-width: 700px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 1.5rem;
+      background: #ff4757;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #ff6b81;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    .particles {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0; transform: scale(1.5) translateY(-50px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <h1>CHÚC MÀY THI TỐT NHÉ! 🔥</h1>
+
+  <div class="message" id="wish">
+    Nhấn nút dưới đây để nhận lời chúc ngẫu nhiên nè!
+  </div>
+
+  <button onclick="showWish()">Nhận Lời Chúc Ngẫu Nhiên</button>
+
+  <script>
+    const wishes = [
+      "Làm bài như siêu nhân, điểm 10 đầy túi luôn nha! 💥",
+      "Bình tĩnh, mày làm được mà, tao tin mày 100%! 🦸‍♂️",
+      "Thi xong là party liền, cố lên nha chiến binh! 🎉",
+      "Đọc đề xong thấy dễ ẹc, viết như máy luôn! ✍️",
+      "Mọi thứ rồi sẽ ổn thôi, mày là nhất! ❤️",
+      "Đừng lo, não mày thông minh hơn mày nghĩ nhiều! 🧠",
+      "Hít thở sâu... rồi quất luôn, hết mình! 🔥",
+      "Thi xong tao mời trà sữa, deal nha? 😏"
+    ];
+
+    function showWish() {
+      const msg = document.getElementById("wish");
+      const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+      msg.textContent = randomWish;
+      msg.classList.remove("show");
+      void msg.offsetWidth; // trigger reflow
+      msg.classList.add("show");
+
+      createParticles();
+    }
+
+    function createParticles() {
+      const particles = document.getElementById("particles");
+      for(let i = 0; i < 30; i++) {
+        const p = document.createElement("div");
+        p.style.position = "absolute";
+        p.style.width = "8px";
+        p.style.height = "8px";
+        p.style.background = `hsl(${Math.random()*360}, 100%, 70%)`;
+        p.style.borderRadius = "50%";
+        p.style.left = Math.random()*100 + "vw";
+        p.style.top = Math.random()*100 + "vh";
+        p.style.animation = `sparkle ${Math.random()*2 + 1}s forwards`;
+        particles.appendChild(p);
+
+        setTimeout(() => p.remove(), 3000);
+      }
+    }
+
+    // Tự động chúc lần đầu
+    window.onload = () => setTimeout(showWish, 800);
+  </script>
+</body>
+  </html>
